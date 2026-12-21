@@ -1,0 +1,212 @@
+{
+ "v01": {
+  "name": "Волны днём",
+  "lib": "Vanta.js",
+  "lic": "MIT (Vanta.js © Teng Bao; three.js — MIT)",
+  "src": "https://www.vantajs.com/?effect=waves",
+  "who": ""
+ },
+ "v02": {
+  "name": "Море в сумерках",
+  "lib": "Vanta.js",
+  "lic": "MIT (Vanta.js © Teng Bao; three.js — MIT)",
+  "src": "https://www.vantajs.com/?effect=waves",
+  "who": ""
+ },
+ "v03": {
+  "name": "Чайки на закате",
+  "lib": "Vanta.js",
+  "lic": "MIT (Vanta.js © Teng Bao; three.js — MIT)",
+  "src": "https://www.vantajs.com/?effect=birds",
+  "who": ""
+ },
+ "v04": {
+  "name": "Птицы над утренним морем",
+  "lib": "Vanta.js",
+  "lic": "MIT (Vanta.js © Teng Bao; three.js — MIT)",
+  "src": "https://www.vantajs.com/?effect=birds",
+  "who": ""
+ },
+ "v05": {
+  "name": "Туман в горах",
+  "lib": "Vanta.js",
+  "lic": "MIT (Vanta.js © Teng Bao; three.js — MIT)",
+  "src": "https://www.vantajs.com/?effect=fog",
+  "who": ""
+ },
+ "v06": {
+  "name": "Закатная дымка",
+  "lib": "Vanta.js",
+  "lic": "MIT (Vanta.js © Teng Bao; three.js — MIT)",
+  "src": "https://www.vantajs.com/?effect=fog",
+  "who": ""
+ },
+ "v07": {
+  "name": "Облака плывут",
+  "lib": "LottieFiles",
+  "lic": "Lottie Simple License — бесплатно, в том числе для коммерции",
+  "src": "https://lottiefiles.com/animations/moving-clouds-qdzkYnHhk5",
+  "who": "Moving Clouds — автор Kai Gartner"
+ },
+ "v08": {
+  "name": "Птицы на закате",
+  "lib": "LottieFiles",
+  "lic": "Lottie Simple License — бесплатно, в том числе для коммерции",
+  "src": "https://lottiefiles.com/animations/flying-birds-simple-design-Hk6ez7JM8u",
+  "who": "Flying Birds - Simple Design — автор Jack Vickery"
+ },
+ "v09": {
+  "name": "Вершина",
+  "lib": "LottieFiles",
+  "lic": "Lottie Simple License — бесплатно, в том числе для коммерции",
+  "src": "https://lottiefiles.com/animations/mountain-RJOIUXAMZJ",
+  "who": "mountain — автор Anh Bui Quynh"
+ },
+ "v10": {
+  "name": "Блики на дне",
+  "lib": "Vanta.js",
+  "lic": "MIT (Vanta.js © Teng Bao; three.js — MIT)",
+  "src": "https://www.vantajs.com/?effect=cells",
+  "who": ""
+ },
+ "v11": {
+  "name": "Подводный мир",
+  "lib": "LottieFiles",
+  "lic": "Lottie Simple License — бесплатно, в том числе для коммерции",
+  "src": "https://lottiefiles.com/animations/underwater-ocean-fish-and-turtle-dCSrZHq1jK",
+  "who": "Underwater Ocean Fish and Turtle — автор Hiren Patel"
+ },
+ "v12": {
+  "name": "Солнечное сияние",
+  "lib": "Vanta.js",
+  "lic": "MIT (Vanta.js © Teng Bao; three.js — MIT)",
+  "src": "https://www.vantajs.com/?effect=halo",
+  "who": ""
+ },
+ "v13": {
+  "name": "Снегопад",
+  "lib": "Magic UI с 21st.dev",
+  "lic": "MIT (© Magic UI)",
+  "src": "https://magicui.design/docs/components/particles",
+  "who": ""
+ },
+ "v14": {
+  "name": "Светлячки у озера",
+  "lib": "Magic UI с 21st.dev",
+  "lic": "MIT (© Magic UI)",
+  "src": "https://magicui.design/docs/components/particles",
+  "who": ""
+ },
+ "v15": {
+  "name": "Пузырьки в лагуне",
+  "lib": "Magic UI с 21st.dev",
+  "lic": "MIT (© Magic UI)",
+  "src": "https://magicui.design/docs/components/particles",
+  "who": ""
+ },
+ "v16": {
+  "name": "Звездопад над горами",
+  "lib": "Magic UI с 21st.dev",
+  "lic": "MIT (© Magic UI)",
+  "src": "https://magicui.design/docs/components/meteors",
+  "who": ""
+ },
+ "v17": {
+  "name": "Круги на воде",
+  "lib": "Magic UI с 21st.dev",
+  "lic": "MIT (© Magic UI)",
+  "src": "https://magicui.design/docs/components/ripple",
+  "who": ""
+ },
+ "v18": {
+  "name": "Закатные лучи",
+  "lib": "Magic UI с 21st.dev",
+  "lic": "MIT (© Magic UI)",
+  "src": "https://magicui.design/docs/components/light-rays",
+  "who": ""
+ },
+ "v19": {
+  "name": "Лучи под водой",
+  "lib": "Magic UI с 21st.dev",
+  "lic": "MIT (© Magic UI)",
+  "src": "https://magicui.design/docs/components/light-rays",
+  "who": ""
+ },
+ "v20": {
+  "name": "Пастельный пляж",
+  "lib": "LottieFiles",
+  "lic": "Lottie Simple License — бесплатно, в том числе для коммерции",
+  "src": "https://lottiefiles.com/animations/pastel-summer-breeze-sun-sea-sand-hD8nlRh9IU",
+  "who": "Pastel summer breeze sun, sea, sand — автор Amir Candic"
+ },
+ "v21": {
+  "name": "Пальмы у моря",
+  "lib": "LottieFiles",
+  "lic": "Lottie Simple License — бесплатно, в том числе для коммерции",
+  "src": "https://lottiefiles.com/animations/beach-v17qm1a1Ki",
+  "who": "beach — автор samarth chugh"
+ },
+ "v22": {
+  "name": "Волна у кромки",
+  "lib": "LottieFiles",
+  "lic": "Lottie Simple License — бесплатно, в том числе для коммерции",
+  "src": "https://lottiefiles.com/animations/looping-wave-and-sea-animation-QhBUK5gcrk",
+  "who": "Looping Wave and Sea Animation — автор Alexandra Poroshina"
+ },
+ "v23": {
+  "name": "Дюны и море",
+  "lib": "LottieFiles",
+  "lic": "Lottie Simple License — бесплатно, в том числе для коммерции",
+  "src": "https://lottiefiles.com/animations/landscape-2d-JoJ29BIYma",
+  "who": "landscape 2d — автор Mohiminul Islam"
+ },
+ "v24": {
+  "name": "Озеро в горах",
+  "lib": "LottieFiles",
+  "lic": "Lottie Simple License — бесплатно, в том числе для коммерции",
+  "src": "https://lottiefiles.com/animations/landscape-dPV0qA3jzu",
+  "who": "landscape — автор Christian Herdelin"
+ },
+ "v25": {
+  "name": "Тропики",
+  "lib": "LottieFiles",
+  "lic": "Lottie Simple License — бесплатно, в том числе для коммерции",
+  "src": "https://lottiefiles.com/animations/nature-Y8BQEido93",
+  "who": "nature — автор Ayşe Güler"
+ },
+ "v26": {
+  "name": "Зимний домик",
+  "lib": "LottieFiles",
+  "lic": "Lottie Simple License — бесплатно, в том числе для коммерции",
+  "src": "https://lottiefiles.com/animations/snow-AJ3b7HqWOQ",
+  "who": "snow — автор Ashish Virani"
+ },
+ "v27": {
+  "name": "Ночное небо",
+  "lib": "LottieFiles",
+  "lic": "Lottie Simple License — бесплатно, в том числе для коммерции",
+  "src": "https://lottiefiles.com/animations/nght-sky-2-2A8jqwKdUj",
+  "who": "night — автор The Immortal store"
+ },
+ "v28": {
+  "name": "Воздушные шары",
+  "lib": "LottieFiles",
+  "lic": "Lottie Simple License — бесплатно, в том числе для коммерции",
+  "src": "https://lottiefiles.com/animations/baloon-532xrsj404",
+  "who": "baloon — автор berk tosun"
+ },
+ "v29": {
+  "name": "Утро в горах",
+  "lib": "LottieFiles",
+  "lic": "Lottie Simple License — бесплатно, в том числе для коммерции",
+  "src": "https://lottiefiles.com/animations/early-morning-birds-flying-sUDwp5U5z5",
+  "who": "Early Morning Birds Flying — автор Rohail Shaheen"
+ },
+ "v30": {
+  "name": "Зонтики на пляже",
+  "lib": "LottieFiles",
+  "lic": "Lottie Simple License — бесплатно, в том числе для коммерции",
+  "src": "https://lottiefiles.com/animations/summer-has-come-LXSRcoe3Yw",
+  "who": "Summer has come! — автор Akiko"
+ }
+}

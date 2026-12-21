@@ -1,0 +1,60 @@
+/* Параллакс первого экрана: общий вид трёх образцов. */
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;color:#13202b;background:#f6f3ee}
+.plx{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;isolation:isolate;background:#bfe0f5}
+.stage{position:absolute;left:0;top:0;width:100%;height:100%}
+.L{position:absolute;inset:0;will-change:transform}
+.L img,.L video{position:absolute;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.full{left:0;top:0;width:100%;height:100%;object-fit:cover}
+/* свои движения слоёв */
+.drift{animation:drift 46s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-1.6%) scale(1.06)}to{transform:translateX(1.6%) scale(1.06)}}
+.swell{animation:swell 5.2s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes swell{from{transform:scaleY(1)}to{transform:scaleY(1.012)}}
+.wash{animation:wash 5.2s ease-in-out infinite alternate}
+@keyframes wash{0%{transform:translateY(0);opacity:.35}60%{opacity:1}100%{transform:translateY(-2.2%);opacity:.9}}
+.sway{animation:sway 6s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes sway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.4deg)}}
+.flap{animation:flap 7s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes flap{from{transform:skewX(0) scaleY(1)}to{transform:skewX(-1.5deg) scaleY(.985)}}
+.plx.paused *,.plx.still *{animation-play-state:paused!important}
+/* чайки: тело с крыльями; крылья машут, птица летит через небо */
+.gulls{position:absolute;left:0;top:0;width:100%;height:100%}
+.gull{position:absolute;left:-8%;width:46px;height:24px;animation:fly linear infinite}
+.gull .bob{animation:bob 3.4s ease-in-out infinite alternate;width:100%;height:100%}
+.gull svg{width:100%;height:100%;overflow:visible}
+.gull .wl,.gull .wr{transform-box:fill-box;animation:wing .9s ease-in-out infinite alternate}
+.gull .wl{transform-origin:100% 60%}.gull .wr{transform-origin:0 60%;animation-direction:alternate-reverse}
+@keyframes wing{from{transform:rotate(-14deg)}to{transform:rotate(18deg)}}
+@keyframes bob{from{transform:translateY(-10px)}to{transform:translateY(12px)}}
+@keyframes fly{from{transform:translateX(0)}to{transform:translateX(118vw)}}
+/* текст: на своём слое, с объёмом */
+.copy{position:absolute;z-index:20;left:max(5vw,24px);bottom:13vh;width:min(640px,58vw)}
+.dream{display:inline-block;margin:0 0 14px;padding:8px 16px;border-radius:999px;font-size:clamp(14px,1.4vw,17px);color:#fff;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 10px 30px -10px rgba(0,40,70,.45)}
+.h1{margin:0 0 18px;font-family:'Prata','PT Serif',Georgia,serif;font-weight:400;font-size:clamp(36px,5.6vw,78px);line-height:1.02;color:#fff;letter-spacing:-.01em;
+  text-shadow:0 1px 0 #d9e9f2,0 2px 0 #c6dbe7,0 3px 0 #b2ccdb,0 4px 0 #9fbccd,0 5px 0 #8badbf,0 6px 1px rgba(0,0,0,.18),0 0 6px rgba(0,0,0,.12),
+  0 10px 12px rgba(0,30,60,.28),0 22px 40px rgba(0,30,60,.32)}
+.card3d{display:inline-block;max-width:540px;padding:18px 22px;border-radius:20px;color:#10303f;font-size:clamp(15px,1.25vw,18px);line-height:1.5;
+  background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(255,255,255,.66));border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 1px 0 #fff inset,0 -2px 0 rgba(0,60,90,.08) inset,0 2px 2px rgba(0,40,70,.08),0 8px 16px rgba(0,40,70,.12),0 24px 48px -12px rgba(0,40,70,.35);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform:perspective(900px) rotateX(2deg)}
+.btns{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 24px;border-radius:14px;border:0;font:600 16px/1 inherit;font-family:inherit;color:#fff;cursor:pointer;text-decoration:none;
+  background:linear-gradient(180deg,#22a6b3,#12808c);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -3px 0 rgba(0,0,0,.18) inset,0 4px 0 #0c5f68,0 12px 24px -6px rgba(0,60,80,.55)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 1px 0 #0c5f68,0 6px 12px -6px rgba(0,60,80,.55)}
+.btn.glass{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.6);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 12px 24px -10px rgba(0,40,70,.5);backdrop-filter:blur(8px)}
+.tag{position:absolute;z-index:30;top:16px;left:16px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font-size:13px}
+.below{max-width:1100px;margin:0 auto;padding:64px 24px 90px}
+.below h2{font-family:'Prata',Georgia,serif;font-weight:400;font-size:clamp(26px,3vw,38px);margin:0 0 18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid3 div{background:#fff;border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 30px -14px rgba(0,0,0,.25)}
+.grid3 b{display:block;font-size:18px;margin-bottom:6px}
+@media (max-width:700px){
+  .copy{left:20px;right:20px;width:auto;top:13vh;bottom:auto}
+  .h1{font-size:clamp(34px,10vw,46px)}
+  .card3d{font-size:15px;padding:14px 16px}
+  .grid3{grid-template-columns:1fr}
+  .gull{width:34px;height:18px}
+}

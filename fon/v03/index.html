@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head><link rel="icon" type="image/png" href="https://kristall2002-art.github.io/vseti-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Фон 03 — Чайки на закате</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#243642;background:#f4f7f9}
+.label{padding:8px 20px;font-size:12px;color:#52656f;background:#fff;border-bottom:1px solid rgba(36,54,66,.12);position:relative;z-index:5}
+.label a{color:inherit;margin-left:12px}
+.host{position:relative;overflow:hidden}
+.host>.wrap{position:relative;z-index:2}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.hero{min-height:84vh;display:flex;align-items:center}
+.hero .wrap{width:100%}
+.hero h1{font-size:clamp(32px,5vw,56px);line-height:1.1;margin:0 0 16px;max-width:13em}
+.hero p{max-width:30em;font-size:19px;margin:0 0 28px}
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;background:var(--btn);color:#fff;text-decoration:none;font-weight:600;box-shadow:0 10px 24px -10px rgba(0,0,0,.45)}
+.dark .hero h1,.dark .hero p{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.light .hero h1{color:#1d2b35;text-shadow:0 1px 14px rgba(255,255,255,.7)}.light .hero p{color:#33444f;text-shadow:0 1px 12px rgba(255,255,255,.8)}
+.scrim{position:absolute;inset:0;z-index:1;pointer-events:none}
+.dark .scrim{background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(0,0,0,.12) 55%,rgba(0,0,0,0))}
+.light .scrim{background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,.18) 55%,rgba(255,255,255,0))}
+.lot{position:absolute;z-index:0;pointer-events:none}.lot.cover{inset:0}.lot.right{top:0;bottom:0;right:0;width:min(62%,900px)}
+section.block{padding:72px 0}
+h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{padding:24px;border-radius:16px;background:#fff;border:1px solid rgba(36,54,66,.1);box-shadow:0 12px 30px -18px rgba(20,40,60,.35)}
+.card h3{margin:0 0 8px;font-size:21px}.card p{margin:0;color:#52656f}.card .price{margin-top:14px;font-weight:700;color:#243642}
+footer{padding:28px 20px;text-align:center;font-size:14px;color:#52656f}
+@media(max-width:600px){.hero{min-height:76vh}section.block{padding:48px 0}.lot.right{width:100%;opacity:.55}.dark .scrim{background:rgba(0,0,0,.32)}.light .scrim{background:rgba(255,255,255,.45)}}
+.hero{background:transparent;--btn:#2c6e91}
+</style>
+</head>
+<body class="light">
+<div class="label">Фон 03 — Чайки на закате · Vanta.js · MIT (Vanta.js © Teng Bao; three.js — MIT)<a href="https://www.vantajs.com/?effect=birds" target="_blank" rel="noopener">источник</a><a href="../index.html">к витрине</a></div>
+<header class="host hero">
+  <div class="scrim"></div>
+  <div class="wrap">
+    <h1>Гостевой дом «Берег»: отдых без суеты</h1>
+    <p>Тихий берег, шум волн и утренний кофе на веранде. До пляжа пять минут пешком.</p>
+    <a class="btn" href="#rooms">Выбрать номер</a>
+  </div>
+</header>
+<main>
+  <section class="block"><div class="wrap"><h2>Что рядом</h2><div class="grid">
+    <article class="card"><h3>Пляж</h3><p>Мелкая галька и чистая вода, 300 метров от калитки.</p></article>
+    <article class="card"><h3>Набережная</h3><p>Вечерние прогулки, кафе и закаты над морем.</p></article>
+    <article class="card"><h3>Причал</h3><p>Морские прогулки на катере и рыбалка с утра.</p></article>
+  </div></div></section>
+  <section class="block" id="rooms"><div class="wrap"><h2>Номера</h2><div class="grid">
+    <article class="card"><h3>Стандарт</h3><p>Двое гостей, двуспальная кровать, душ.</p><p class="price">от 3 500 ₽ в сутки</p></article>
+    <article class="card"><h3>Семейный</h3><p>До четырёх гостей, две комнаты, кухонная зона.</p><p class="price">от 5 800 ₽ в сутки</p></article>
+    <article class="card"><h3>Люкс</h3><p>Просторный номер с балконом и видом.</p><p class="price">от 7 900 ₽ в сутки</p></article>
+  </div></div></section>
+</main>
+<footer>Гостевой дом «Берег» · демонстрационная страница · фон: Vanta.js, MIT (Vanta.js © Teng Bao; three.js — MIT)</footer>
+<script src="../lib/three.r134.min.js"></script><script src="../lib/vanta.birds.min.js"></script>
+<script>var H=document.querySelector(".hero");function still(){H.style.background="url(../prev/v03.jpg) center/cover"}try{VANTA.BIRDS({el:H,mouseControls:true,touchControls:true,gyroControls:false,minHeight:200,minWidth:200,scale:1,scaleMobile:1,backgroundColor:0xf7cfae,color1:0x3a3550,color2:0xffffff,colorMode:"lerp",birdSize:1.3,wingSpan:26,quantity:3,speedLimit:3.5,separation:40});var c=H.querySelector("canvas");if(!c)still();else c.addEventListener("webglcontextlost",still)}catch(e){still()}</script>
+</body>
+</html>

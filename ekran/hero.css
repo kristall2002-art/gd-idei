@@ -1,0 +1,22 @@
+/* Видео первого экрана (hero.js). Постер — картинка <picture class="hp"> под видео, видео проявляется после playing. */
+.hero.vid{background:#20343f;overflow:hidden;isolation:isolate}
+.hero.vid .hp,.hero.vid .hp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;display:block}
+.hero.vid video.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;z-index:0;pointer-events:none}
+.hero.vid.vplay video.hv{opacity:1}
+.hero.vid .ov{z-index:1}
+.hero.vid .fin{z-index:2}
+.hero.vid video.hv::-webkit-media-controls,.hero.vid video.hv::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+/* мечта — строка над заголовком */
+.hero.vid .dream{display:table;font-size:clamp(15px,1.6vw,19px);letter-spacing:.01em;margin:0 0 12px;padding:7px 14px;border-radius:999px;
+  background:rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.28);color:#fff}
+/* объём: заголовок отдельно от фона */
+.hero.vid h1{text-shadow:0 1px 0 rgba(0,0,0,.18),0 2px 2px rgba(0,0,0,.18),0 6px 12px rgba(0,0,0,.28),0 18px 40px rgba(0,0,0,.35)}
+/* кнопка звука */
+.hero.vid .snd{position:absolute;right:20px;bottom:22px;z-index:3;display:flex;align-items:center;gap:8px;padding:9px 14px 9px 11px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.28);color:#fff;font:inherit;font-size:14px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero.vid .snd svg{width:20px;height:20px;flex:none}
+.hero.vid .snd .x{display:inline}.hero.vid .snd .w{display:none}
+.hero.vid .snd.on .x{display:none}.hero.vid .snd.on .w{display:inline}
+@media (max-width:700px){.hero.vid .snd{bottom:auto;top:84px;right:12px;padding:8px 10px}.hero.vid .snd span{display:none}}
+/* адрес над заголовком: на светлом песке и воде оранжевый не читается (20.12) */
+.hero.vid .eyebrow{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45),0 2px 10px rgba(0,0,0,.35)}

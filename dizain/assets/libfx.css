@@ -1,0 +1,128 @@
+/* Готовые эффекты текста, карточек и кнопок из библиотек (правило Сергея 20.12), переписаны с React/Tailwind на чистый CSS.
+   Magic UI (magicui.design, они же на 21st.dev) — MIT, © Magic UI: Line Shadow Text, Comic Text, Text 3D Flip, Aurora Text, Sparkles Text,
+   Magic Card, Neon Gradient Card, Border Beam, Shine Border, Glare Hover, Shimmer Button, Rainbow Button, Pulsating Button, Shiny Button.
+   Uiverse.io — MIT, © 2023 Uiverse.io: «extruded» kennyotsu/blue-dragon-34 (объёмный текст слоями), 3D-кнопка adamgiebl/hot-catfish-48. */
+
+/* ---------- Заголовки ---------- */
+/* Line Shadow Text (Magic UI): штрихованная тень-двойник со сдвигом, медленно бежит */
+.lfx-ls{position:relative;isolation:isolate}
+.lfx-ls::after{content:attr(data-text);position:absolute;top:var(--lfx-ls-o,.06em);left:var(--lfx-ls-o,.06em);width:100%;z-index:-1;pointer-events:none;
+  background:linear-gradient(45deg,transparent 45%,var(--lfx-shadow,currentColor) 45%,var(--lfx-shadow,currentColor) 55%,transparent 0);background-size:.06em .06em;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;animation:lfx-line-shadow 15s linear infinite}
+@keyframes lfx-line-shadow{0%{background-position:0 0}100%{background-position:100% -100%}}
+
+/* Extruded (Uiverse, kennyotsu): буквы стопкой из трёх слоёв, нижний с тенью — заголовок поднят над фоном */
+.lfx-ex{position:relative;isolation:isolate}
+.lfx-ex::before,.lfx-ex::after{content:attr(data-text);position:absolute;left:0;width:100%;z-index:-1;pointer-events:none;text-shadow:none;-webkit-text-fill-color:currentColor}
+.lfx-ex::before{top:var(--lfx-ex-d,.1em);color:var(--lfx-ex1,#7a8a96);filter:drop-shadow(0 10px 8px rgba(0,0,0,.28)) drop-shadow(0 4px 3px rgba(0,0,0,.18))}
+.lfx-ex::after{top:calc(var(--lfx-ex-d,.1em)*.8);color:var(--lfx-ex2,#b9c4cc)}
+.lfx-ex{transition:transform .3s}.lfx-ex:hover{transform:translateY(.03em)}
+
+/* Comic Text (Magic UI): толстый контур, двойная жёсткая тень, растр в буквах, наклон */
+.lfx-comic{-webkit-text-stroke:var(--lfx-stroke,.035em) #000;transform:skewX(-8deg);transform-origin:left;text-transform:uppercase;text-shadow:none!important;
+  filter:drop-shadow(.07em .07em 0 #000) drop-shadow(.04em .04em 0 var(--lfx-dot,#ef4444));
+  background-color:var(--lfx-fill,#facc15);background-image:radial-gradient(circle at 1px 1px,var(--lfx-dot,#ef4444) 1px,transparent 0);background-size:8px 8px;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.fx .lfx-comic{animation:lfx-pop .6s cubic-bezier(.175,.885,.32,1.275) both}
+@keyframes lfx-pop{from{opacity:0;transform:skewX(-8deg) scale(.8) rotate(-2deg)}to{opacity:1;transform:skewX(-8deg) scale(1) rotate(0)}}
+
+/* Text 3D Flip (Magic UI): каждая буква — грань, при наведении и при появлении буквы по очереди переворачиваются */
+.lfx-flip .lfx-w{display:inline-block;white-space:nowrap}
+.lfx-flip .lfx-c{display:inline-block;position:relative;transform-style:preserve-3d;perspective:600px}
+.lfx-flip .lfx-c>i{display:inline-block;font-style:inherit;transform-origin:50% 50% -.5em;transition:transform .55s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i)*40ms);backface-visibility:hidden}
+.lfx-flip .lfx-c>b{position:absolute;left:0;top:0;font-weight:inherit;color:var(--lfx-flip,var(--ac));transform-origin:50% 50% -.5em;transform:rotateY(-90deg);transition:transform .55s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i)*40ms);backface-visibility:hidden}
+.lfx-flip.on .lfx-c>i{transform:rotateY(90deg)}.lfx-flip.on .lfx-c>b{transform:rotateY(0)}
+
+/* разделённый на буквы заголовок: слои-двойники («extruded», Line Shadow) ставим на каждую букву, а не на весь заголовок — так они не расходятся с буквами при переносе строк */
+.lfx-flip.lfx-ex::before,.lfx-flip.lfx-ex::after,.lfx-flip.lfx-ls::after{content:none}
+.lfx-flip.lfx-ex .lfx-c>i,.lfx-flip.lfx-ls .lfx-c>i{position:relative}
+.lfx-flip.lfx-ex .lfx-c>i::before,.lfx-flip.lfx-ex .lfx-c>i::after{content:attr(data-c);position:absolute;left:0;z-index:-1;pointer-events:none;text-shadow:none;-webkit-text-fill-color:currentColor}
+.lfx-flip.lfx-ex .lfx-c>i::before{top:var(--lfx-ex-d,.1em);color:var(--lfx-ex1,#7a8a96);filter:drop-shadow(0 10px 8px rgba(0,0,0,.28)) drop-shadow(0 4px 3px rgba(0,0,0,.18))}
+.lfx-flip.lfx-ex .lfx-c>i::after{top:calc(var(--lfx-ex-d,.1em)*.8);color:var(--lfx-ex2,#b9c4cc)}
+.lfx-flip.lfx-ls .lfx-c>i::after{content:attr(data-c);position:absolute;top:var(--lfx-ls-o,.06em);left:var(--lfx-ls-o,.06em);z-index:-1;pointer-events:none;
+  background:linear-gradient(45deg,transparent 45%,var(--lfx-shadow,currentColor) 45%,var(--lfx-shadow,currentColor) 55%,transparent 0);background-size:.06em .06em;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;animation:lfx-line-shadow 15s linear infinite}
+
+/* Aurora Text (Magic UI): переливающийся градиент в буквах (на выделенном слове) */
+/* .o — контурное слово: заливаем градиентом внутри контура */
+.lfx-aurora{background-image:linear-gradient(135deg,var(--lfx-a1,#ff0080),var(--lfx-a2,#7928ca),var(--lfx-a3,#0070f3),var(--lfx-a4,#38bdf8),var(--lfx-a1,#ff0080));background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:inline-block;animation:lfx-aurora 8s ease-in-out infinite alternate}
+@keyframes lfx-aurora{0%{background-position:0% 50%;transform:rotate(-1deg) scale(.98)}25%{background-position:50% 100%;transform:rotate(1deg) scale(1.02)}50%{background-position:100% 50%;transform:rotate(-.6deg) scale(.99)}75%{background-position:50% 0%;transform:rotate(.6deg) scale(1.01)}100%{background-position:0% 50%;transform:rotate(-1deg) scale(.98)}}
+
+/* Sparkles Text (Magic UI): вокруг заголовка вспыхивают звёздочки */
+.lfx-spk{position:relative}
+.lfx-spk svg.lfx-star{position:absolute;pointer-events:none;width:21px;height:21px;z-index:3;animation:lfx-star .8s ease-in-out infinite}
+@keyframes lfx-star{0%{opacity:0;transform:scale(0) rotate(75deg)}50%{opacity:1;transform:scale(1) rotate(120deg)}100%{opacity:0;transform:scale(0) rotate(150deg)}}
+
+/* ---------- Карточки ---------- */
+/* Magic Card (Magic UI): пятно света и светящаяся кромка идут за курсором */
+.lfx-mc{position:relative;isolation:isolate}
+.lfx-mc::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s;
+  background:radial-gradient(var(--lfx-mc-size,260px) circle at var(--mx,50%) var(--my,50%),var(--lfx-mc-spot,rgba(255,255,255,.35)),transparent 100%)}
+.lfx-mc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;padding:1px;opacity:0;transition:opacity .3s;
+  background:radial-gradient(var(--lfx-mc-size,260px) circle at var(--mx,50%) var(--my,50%),var(--lfx-mc-from,#9e7aff),var(--lfx-mc-to,#fe8bbb),transparent 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.lfx-mc:hover::before,.lfx-mc:hover::after,.lfx-mc.lfx-show::before,.lfx-mc.lfx-show::after{opacity:1}
+
+/* Neon Gradient Card (Magic UI): кромка-градиент и неоновое свечение переливаются */
+.lfx-neon{border:var(--lfx-nb,2px) solid transparent!important;background-clip:padding-box;position:relative;isolation:isolate}
+.lfx-neon::before,.lfx-neon::after{content:"";position:absolute;inset:calc(var(--lfx-nb,2px)*-1);border-radius:inherit;z-index:-1;pointer-events:none;
+  background:linear-gradient(0deg,var(--lfx-n1,#ff00aa),var(--lfx-n2,#00fff1));background-size:100% 200%;animation:lfx-spin 3s linear infinite alternate}
+.lfx-neon::after{filter:blur(var(--lfx-nblur,22px));opacity:.55}
+.lfx-neon>*{position:relative}
+@keyframes lfx-spin{0%{background-position:top center}100%{background-position:bottom center}}
+
+/* Border Beam (Magic UI): луч света бежит по кромке */
+.lfx-beam{position:relative}
+.lfx-beam>.lfx-bm{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;border:var(--lfx-bw,1.5px) solid transparent;
+  -webkit-mask:linear-gradient(transparent,transparent),linear-gradient(#000,#000);-webkit-mask-clip:padding-box,border-box;-webkit-mask-composite:source-in;mask:linear-gradient(transparent,transparent) padding-box,linear-gradient(#000,#000) border-box;mask-composite:intersect}
+.lfx-beam>.lfx-bm>i{position:absolute;width:var(--lfx-bs,80px);aspect-ratio:1;background:linear-gradient(to left,var(--lfx-b1,#ffaa40),var(--lfx-b2,#9c40ff),transparent);
+  offset-path:rect(0 auto auto 0 round var(--lfx-bs,80px));animation:lfx-beam var(--lfx-bd,7s) linear infinite;animation-delay:var(--lfx-bdl,0s)}
+@keyframes lfx-beam{from{offset-distance:0%}to{offset-distance:100%}}
+
+/* Shine Border (Magic UI): по кромке переливается блик */
+.lfx-shine{position:relative}
+.lfx-shine::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;padding:var(--lfx-sw,2px);
+  background-image:radial-gradient(transparent,transparent,var(--lfx-s1,#a07cfe),var(--lfx-s2,#fe8fb5),var(--lfx-s3,#ffbe7b),transparent,transparent);background-size:300% 300%;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:lfx-shine 14s linear infinite}
+@keyframes lfx-shine{0%{background-position:0% 0%}50%{background-position:100% 100%}100%{background-position:0% 0%}}
+
+/* Glare Hover (Magic UI): по стеклу карточки пробегает блик */
+.lfx-glare{position:relative;overflow:hidden}
+.lfx-glare::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background-repeat:no-repeat;
+  background-image:linear-gradient(-45deg,transparent 60%,var(--lfx-g,rgba(255,255,255,.55)) 70%,transparent,transparent 100%);background-size:250% 250%,100% 100%;background-position:-100% -100%,0 0;transition:background-position .65s ease-in-out}
+.lfx-glare:hover::before,.lfx-glare.lfx-show::before{background-position:100% 100%,0 0}
+
+/* ---------- Кнопки ---------- */
+/* Shimmer Button (Magic UI): по контуру кнопки бежит искра */
+.lfx-shim{position:relative;z-index:0;overflow:hidden;isolation:isolate}
+.lfx-shim>.lfx-sh{position:absolute;inset:0;z-index:-1;overflow:visible;container-type:size}
+.lfx-shim>.lfx-sh>span{position:absolute;inset:0;height:100cqh;aspect-ratio:1;animation:lfx-shimmer-slide var(--lfx-speed,3s) ease-in-out infinite alternate}
+.lfx-shim>.lfx-sh>span>i{position:absolute;inset:-100%;background:conic-gradient(from calc(270deg - 45deg),transparent 0,var(--lfx-shc,#fff) 90deg,transparent 90deg);animation:lfx-spin-around calc(var(--lfx-speed,3s)*2) infinite linear}
+.lfx-shim>.lfx-bg{position:absolute;inset:.08em;z-index:-1;border-radius:inherit;background:inherit;box-shadow:inset 0 -8px 10px #ffffff1f}
+@keyframes lfx-shimmer-slide{to{transform:translate(calc(100cqw - 100%),0)}}
+@keyframes lfx-spin-around{0%{transform:translateZ(0) rotate(0)}15%,35%{transform:translateZ(0) rotate(90deg)}65%,85%{transform:translateZ(0) rotate(270deg)}100%{transform:translateZ(0) rotate(360deg)}}
+
+/* Rainbow Button (Magic UI): радужная подсветка под кнопкой */
+.lfx-rain{position:relative;isolation:isolate;border:calc(.08*1rem) solid transparent!important;
+  background:linear-gradient(var(--ac),var(--ac)) padding-box,linear-gradient(var(--ac) 50%,rgba(18,18,19,.6) 80%,rgba(18,18,19,0)) border-box,linear-gradient(90deg,#ff4242,#a1ff42,#42a1ff,#42d0ff,#a142ff) border-box!important;
+  background-size:200%!important;animation:lfx-rainbow 2s linear infinite}
+.lfx-rain::before{content:"";position:absolute;bottom:-20%;left:50%;z-index:-1;height:20%;width:60%;transform:translateX(-50%);background:linear-gradient(90deg,#ff4242,#a1ff42,#42a1ff,#42d0ff,#a142ff);background-size:200%;filter:blur(.75rem);animation:lfx-rainbow 2s linear infinite}
+@keyframes lfx-rainbow{0%{background-position:0%}100%{background-position:200%}}
+
+/* Pulsating Button (Magic UI): от кнопки расходится пульс */
+.lfx-pulse{position:relative}
+.lfx-pulse::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:lfx-pulse 1.5s ease-out infinite}
+@keyframes lfx-pulse{0%,100%{box-shadow:0 0 0 0 var(--lfx-pc,rgba(255,255,255,.55))}50%{box-shadow:0 0 0 8px var(--lfx-pc,rgba(255,255,255,0))}}
+
+/* Shiny Button (Magic UI): по надписи и кромке проходит блик */
+.lfx-shiny{position:relative;--x:100%;animation:lfx-shiny 2.6s cubic-bezier(.25,.1,.25,1) infinite;
+  -webkit-mask-image:linear-gradient(-75deg,#000 calc(var(--x) + 20%),rgba(0,0,0,.55) calc(var(--x) + 30%),#000 calc(var(--x) + 100%));mask-image:linear-gradient(-75deg,#000 calc(var(--x) + 20%),rgba(0,0,0,.55) calc(var(--x) + 30%),#000 calc(var(--x) + 100%))}
+@property --x{syntax:'<percentage>';initial-value:100%;inherits:false}
+@keyframes lfx-shiny{0%{--x:100%}60%,100%{--x:-100%}}
+
+/* 3D-кнопка (Uiverse, adamgiebl): кнопка наклонена в перспективе и «вдавливается» */
+.lfx-p3d{transform:perspective(200px) rotateX(12deg);box-shadow:0 30px 24px -6px color-mix(in srgb,var(--ac) 30%,transparent)!important;transition:transform .3s!important;will-change:transform}
+.lfx-p3d:hover{transform:perspective(180px) rotateX(24deg) translateY(2px)}.lfx-p3d:active{transform:perspective(170px) rotateX(30deg) translateY(5px)}
+
+@media (prefers-reduced-motion:reduce){.lfx-ls::after,.lfx-aurora,.lfx-neon::before,.lfx-neon::after,.lfx-beam>.lfx-bm>i,.lfx-shine::after,.lfx-shim span,.lfx-shim i,.lfx-rain,.lfx-rain::before,.lfx-pulse::after,.lfx-shiny{animation:none}}
